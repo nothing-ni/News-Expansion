@@ -27,13 +27,33 @@ Game.registerMod("news_expansion", {
       );
     }
 
+    const things = [
+        "eat cookies",
+        "bake cookies",
+        "pay taxes",
+        "use a keyboard",
+        "spell 'cookie'",
+        "count to ten",
+        "do something",
+        "exist",
+        "why he was in a coma",
+        "feel",
+        "sleep",
+        "wake up",
+        "remember how to smile",
+        "remember his own name",
+        "understand gravity",
+        "count cookies",
+        "stop buying grandmas",
+    ];
+
     Game.registerHook("ticker", function () {
       return [
         "News: Local YouTuber makes a 10-minute documentary about your cookies.",
         "News: The Supreme Court debates whether adding the News Expansion mod was a good idea.",
         "News: 'I love cookies,' says celebrity who craves cookies every morning.",
         "News: Supposedly, someone hates cookies?! Researchers are investigating who it is.",
-        "Man wakes up from coma, forgets how to eat cookies.",
+        `Man wakes up from coma, forgets how to ${things[Math.floor(Math.random()*things.length)]}.`,
         "The government is researching how you made your cookies.",
         "News: Some people say that News Expansion was a waste of time. Violence escalates.",
         "News: Man says 'it's just a dream'. Everyone thinks he's crazy.",
@@ -49,7 +69,12 @@ Game.registerMod("news_expansion", {
         "News: Researchers confirm cookies may be addictive. Bakers rejoice.",
         "News: Local baker refuses to explain where the cookies come from.",
         "News: Cookie shortage solved by making more cookies.",
-        "News: Experts warn cookie economy may be getting out of hand."
+        "News: Experts warn cookie economy may be getting out of hand.",
+        "News: Local baker casts spell not found in official Grimoire. Wizard Tower inspectors baffled.",
+        "News: Local theorist claims the moon is made of cheese. Public remains unconvinced.",
+        "News: Local person says they hate cookies. Public reaction unfavorable.",
+        `News: Celebrity eats ${Math.floor(Math.random() * 437) + 1} cookies. Shares recipe.`,
+        "News: Witness's keyboard suffers catastrophic failure. W, R, and most vowels missing."
       ];
     });
 
