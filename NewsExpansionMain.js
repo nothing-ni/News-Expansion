@@ -74,7 +74,9 @@ Game.registerMod("news_expansion", {
         "News: Local theorist claims the moon is made of cheese. Public remains unconvinced.",
         "News: Local person says they hate cookies. Public reaction unfavorable.",
         `News: Celebrity eats ${Math.floor(Math.random() * 437) + 1} cookies. Shares recipe.`,
-        "News: Witness's keyboard suffers catastrophic failure. W, R, and most vowels missing."
+        "News: Witness's keyboard suffers catastrophic failure. W, R, and most vowels missing.",
+        "News: Local baker reaches 50 factories. Dungeon remains missing.",
+        "News: Cookie production increases. Dungeon production unchanged."
       ];
     });
 
