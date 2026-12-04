@@ -46,15 +46,37 @@ Game.registerMod("news_expansion", {
         "count cookies",
         "stop buying grandmas",
     ];
+    const topics = [
+        "your cookies",
+        "your grandmas",
+        "the moon",
+        "cookie economics",
+        "wizard towers",
+        "why cookies exist",
+        "grandma electing mayor"
+    ];
+    const governmentTopics = [
+        "the moon",
+        "a second moon",
+        "living cookies",
+        "sentient grandmas",
+        "wizard towers",
+        "cookie-powered capitalism",
+        "infinite cookies",
+        "a cookie singularity",
+        "an interplanetary bakery",
+        "whatever is happening in your factory"
+    ];
+
 
     Game.registerHook("ticker", function () {
-      return [
-        "News: Local YouTuber makes a 10-minute documentary about your cookies.",
+      const news = [
+        `News: Local YouTuber makes a ${Math.floor(Math.random() * 60) + 1}-minute documentary about ${topics[Math.floor(Math.random() * topics.length)]}.`,
         "News: The Supreme Court debates whether adding the News Expansion mod was a good idea.",
         "News: 'I love cookies,' says celebrity who craves cookies every morning.",
         "News: Supposedly, someone hates cookies?! Researchers are investigating who it is.",
         `Man wakes up from coma, forgets how to ${things[Math.floor(Math.random()*things.length)]}.`,
-        "The government is researching how you made your cookies.",
+        `The government is researching how you made ${governmentTopics[Math.floor(Math.random() * governmentTopics.length)]}.`,
         "News: Some people say that News Expansion was a waste of time. Violence escalates.",
         "News: Man says 'it's just a dream'. Everyone thinks he's crazy.",
         "An influencer is trying to find a weakness in your cookies to post a video about it.",
@@ -64,7 +86,7 @@ Game.registerMod("news_expansion", {
         "News: Grandma elected mayor. Promises more cookies for everyone.",
         "News: Scientists discover traces of cookies in the atmosphere.",
         "News: International cookie reserves reach record highs.",
-        "News: Cookie-related accidents increase by 300%.",
+        `News: Cookie-related accidents increase by ${Math.floor(Math.random() * 300) + 1}%.`,
         "News: Moon found suspiciously covered in cookies.",
         "News: Researchers confirm cookies may be addictive. Bakers rejoice.",
         "News: Local baker refuses to explain where the cookies come from.",
@@ -76,8 +98,13 @@ Game.registerMod("news_expansion", {
         `News: Celebrity eats ${Math.floor(Math.random() * 437) + 1} cookies. Shares recipe.`,
         "News: Witness's keyboard suffers catastrophic failure. W, R, and most vowels missing.",
         "News: Local baker reaches 50 factories. Dungeon remains missing.",
-        "News: Cookie production increases. Dungeon production unchanged."
+        "News: Cookie production increases. Dungeon production unchanged.",
+        "News: Local baker describes news ticker as YouTube. Researchers agree. YouTube disagrees."
       ];
+
+
+      
+      return news
     });
 
     console.log(
