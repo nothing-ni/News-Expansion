@@ -69,7 +69,6 @@ Game.registerMod("news_expansion", {
     ];
 
     console.log(
-      [
         `News: Local YouTuber makes a ${Math.floor(Math.random() * 60) + 1}-minute documentary about ${topics[Math.floor(Math.random() * topics.length)]}.`,
         "News: The Supreme Court debates whether adding the News Expansion mod was a good idea.",
         "News: 'I love cookies,' says celebrity who craves cookies every morning.",
@@ -99,7 +98,6 @@ Game.registerMod("news_expansion", {
         "News: Local baker reaches 50 factories. Dungeon remains missing.",
         "News: Cookie production increases. Dungeon production unchanged.",
         "News: Local baker describes news ticker as YouTube. Researchers agree. YouTube disagrees."
-      ];
     )
     
     Game.registerHook("ticker", function () {
