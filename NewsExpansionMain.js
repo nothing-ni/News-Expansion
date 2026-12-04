@@ -28,57 +28,76 @@ Game.registerMod("news_expansion", {
     }
 
     const things = [
-        "eat cookies",
-        "bake cookies",
-        "pay taxes",
-        "use a keyboard",
-        "spell 'cookie'",
-        "count to ten",
-        "do something",
-        "exist",
-        "why he was in a coma",
-        "feel",
-        "sleep",
-        "wake up",
-        "remember how to smile",
-        "remember his own name",
-        "understand gravity",
-        "count cookies",
-        "stop buying grandmas",
+      "eat cookies",
+      "bake cookies",
+      "pay taxes",
+      "use a keyboard",
+      "spell 'cookie'",
+      "count to ten",
+      "do something",
+      "exist",
+      "remember why he was in a coma",
+      "feel",
+      "sleep",
+      "wake up",
+      "smile",
+      "remember his own name",
+      "understand gravity",
+      "count cookies",
+      "stop buying grandmas",
     ];
+
     const topics = [
-        "your cookies",
-        "your grandmas",
-        "the moon",
-        "cookie economics",
-        "wizard towers",
-        "why cookies exist",
-        "grandma electing mayor"
+      "your cookies",
+      "your grandmas",
+      "the moon",
+      "cookie economics",
+      "wizard towers",
+      "why cookies exist",
+      "grandma being elected mayor",
     ];
+
     const governmentTopics = [
-        "the moon",
-        "a second moon",
-        "living cookies",
-        "sentient grandmas",
-        "wizard towers",
-        "cookie-powered capitalism",
-        "infinite cookies",
-        "a cookie singularity",
-        "an interplanetary bakery",
-        "whatever is happening in your factory"
+      "the moon",
+      "a second moon",
+      "living cookies",
+      "sentient grandmas",
+      "wizard towers",
+      "cookie-powered capitalism",
+      "infinite cookies",
+      "a cookie singularity",
+      "an interplanetary bakery",
+      "whatever is happening in your factory",
     ];
-    
-    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    const rand = (max) => Math.floor(Math.random() * max) + 1;
 
     Game.registerHook("ticker", function () {
+      const rand = (max) => Math.floor(Math.random() * max) + 1;
+
+      // Generate multiple random number variations so they differ every time
+      const accidentLines = Array.from({ length: 10 }, () =>
+        `News: Cookie-related accidents increase by ${rand(300)}%.`
+      );
+      const celebrityLines = Array.from({ length: 10 }, () =>
+        `News: Celebrity eats ${rand(437)} cookies. Shares recipe.`
+      );
+
       return [
-        "News: Local YouTuber makes a [RAND_60]-minute documentary about [TOPIC].",
+        ...topics.map(
+          (topic) =>
+            `News: Local YouTuber makes a ${rand(60)}-minute documentary about ${topic}.`
+        ),
+        ...things.map(
+          (thing) => `Man wakes up from coma, forgets how to ${thing}.`
+        ),
+        ...governmentTopics.map(
+          (govTopic) =>
+            `The government is researching how you made ${govTopic}.`
+        ),
+        ...accidentLines,
+        ...celebrityLines,
         "News: The Supreme Court debates whether adding the News Expansion mod was a good idea.",
         "News: 'I love cookies,' says celebrity who craves cookies every morning.",
         "News: Supposedly, someone hates cookies?! Researchers are investigating who it is.",
-        "Man wakes up from coma, forgets how to [THING].",
-        "The government is researching how you made [GOV_TOPIC].",
         "News: Some people say that News Expansion was a waste of time. Violence escalates.",
         "News: Man says 'it's just a dream'. Everyone thinks he's crazy.",
         "An influencer is trying to find a weakness in your cookies to post a video about it.",
@@ -88,7 +107,6 @@ Game.registerMod("news_expansion", {
         "News: Grandma elected mayor. Promises more cookies for everyone.",
         "News: Scientists discover traces of cookies in the atmosphere.",
         "News: International cookie reserves reach record highs.",
-        "News: Cookie-related accidents increase by [RAND_300]%.",
         "News: Moon found suspiciously covered in cookies.",
         "News: Researchers confirm cookies may be addictive. Bakers rejoice.",
         "News: Local baker refuses to explain where the cookies come from.",
@@ -97,28 +115,12 @@ Game.registerMod("news_expansion", {
         "News: Local baker casts spell not found in official Grimoire. Wizard Tower inspectors baffled.",
         "News: Local theorist claims the moon is made of cheese. Public remains unconvinced.",
         "News: Local person says they hate cookies. Public reaction unfavorable.",
-        "News: Celebrity eats [RAND_437] cookies. Shares recipe.",
         "News: Witness's keyboard suffers catastrophic failure. W, R, and most vowels missing.",
         "News: Local baker reaches 50 factories. Dungeon remains missing.",
         "News: Cookie production increases. Dungeon production unchanged.",
-        "News: Local baker describes news ticker as YouTube. Researchers agree. YouTube disagrees."
+        "News: Local baker describes news ticker as YouTube. Researchers agree. YouTube disagrees.",
       ];
     });
-
-    // Replace placeholders dynamically every time Cookie Clicker updates the ticker text
-    const origGetNewTicker = Game.getNewTicker;
-    Game.getNewTicker = function (manual) {
-      origGetNewTicker.call(this, manual);
-      if (Game.Ticker) {
-        Game.Ticker = Game.Ticker
-          .replace(/\[THING\]/g, () => pick(things))
-          .replace(/\[TOPIC\]/g, () => pick(topics))
-          .replace(/\[GOV_TOPIC\]/g, () => pick(governmentTopics))
-          .replace(/\[RAND_60\]/g, () => rand(60))
-          .replace(/\[RAND_300\]/g, () => rand(300))
-          .replace(/\[RAND_437\]/g, () => rand(437));
-      }
-    };
 
     console.log(
       "[Load] Initial Load of News Ticker Expansion v" +
@@ -126,5 +128,5 @@ Game.registerMod("news_expansion", {
         NewsTicker.version +
         " (Usually you'll see this once.)"
     );
-  }
+  },
 });
