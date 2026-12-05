@@ -19,7 +19,7 @@ Make it a bookmarklet.
 Go to Cookie Clicker.
 Press the bookmarklet.
 
-ALTERNATIVE WAY (PC + Website Players):
+# ALTERNATIVE WAY (PC + Website Players):
 Since the Userscript loader is currently broken, use the Bookmarklet loader.
 
 Copy the contents (not filename) in file Bookmarklet.js.
