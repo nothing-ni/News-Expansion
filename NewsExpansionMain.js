@@ -15,17 +15,34 @@ var NewsTicker = {
   version: "3.2.0",
 };
 
-Game.registerMod("news_expansion", {
-  init: function () {
-    if (Game.version > lastCompatibleVersion) {
-      console.warn(
+function loadExtraScript(url, callback) {
+  var script = document.createElement("script");
+  script.src = url;
+  script.onload = callback;
+  script.onerror = function () {
+    console.error("Failed to load module: " + url);
+  };
+  document.head.appendChild(script);
+}
+
+// Load achievements.js first, then register the mod
+loadExtraScript(baseUrl + "achievements.js", function () {
+  Game.registerMod("news_expansion", {
+    init: function () {
+      if (Game.version > lastCompatibleVersion) {
+        console.warn(
         "WARNING: The Cookie Clicker version (" +
           Game.version +
           ") is newer than this News Expansion version (tested up to " +
           lastCompatibleVersion +
           "). Unexpected bugs may occur."
-      );
-    }
+        );
+      }
+      
+      // Call the function from achievements.js!
+      if (window.NewsExpansionModules && window.NewsExpansionModules.initAchievements) {
+        window.NewsExpansionModules.initAchievements(this);
+      }
 
     const things = [
       "eat cookies",
@@ -248,11 +265,12 @@ Game.registerMod("news_expansion", {
       return list;
     });
 
-  console.log(
-      "[Load] Initial Load of News Ticker Expansion " +
-      NewsTicker.branch + " v" +
-      NewsTicker.version +
-      " (Usually you'll see this once.)"
-  );
-  },
+      console.log(
+        "[Load] Initial Load of News Ticker Expansion " +
+        NewsTicker.branch + " v" +
+        NewsTicker.version +
+        " (Usually you'll see this once.)"
+      );
+    },
+  });
 });
