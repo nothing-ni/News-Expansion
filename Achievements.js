@@ -1,76 +1,69 @@
 window.NewsExpansionModules = window.NewsExpansionModules || {};
 
 window.NewsExpansionModules.initAchievements = function (mod) {
-  new Game.Achievement(
+  const createdAchievements = [];
+
+  function addAch(name, desc, icon, isShadow = false) {
+    const ach = new Game.Achievement(name, desc, icon);
+    if (isShadow) {
+      ach.pool = "shadow";
+    }
+    createdAchievements.push(ach);
+    return ach;
+  }
+
+  addAch(
     "Oddly Specific",
     "Bake at least <b>437 cookies</b>.",
     [0, 5]
   );
 
-  new Game.Achievement(
+  addAch(
     "Breaking News!",
     "See a headline added by the <b>News Expansion Mod</b>.",
     [27, 7]
   );
 
-  new Game.Achievement(
+  addAch(
     "Tabloid Addiction+",
     "Click on the News Ticker <b>100 times</b>.",
     [27, 7]
   );
 
-  let goldenAch = new Game.Achievement(
+  addAch(
     "Too Much Golden Cookies",
     "Click <b>77,777 golden cookies</b>.",
-    [27, 6]
+    [27, 6],
+    true
   );
-  goldenAch.pool = "shadow";
 
-  let unpronounceableAch = new Game.Achievement(
+  addAch(
     "Unpronounceable",
     "Reach <b>7.3e189</b> (or 7.3 unsexagintillion) cookies.",
-    [12, 0]
+    [12, 0],
+    true
   );
-  unpronounceableAch.pool = "shadow";
 
-  let readerAch = new Game.Achievement(
+  addAch(
     "A Really Good Reader",
     "Get the <b>'A really good guide book'</b> item. Usually unobtainable.",
-    [22, 12]
+    [22, 12],
+    true
   );
-  readerAch.pool = "shadow";
 
-  let doomAch = new Game.Achievement(
+  addAch(
     "Doomscroller",
     "Click on the News Ticker <b>200 times</b>.",
-    [27, 7]
+    [27, 7],
+    true
   );
-  doomAch.pool = "shadow";
 
-  let keyboardAch = new Game.Achievement(
+  addAch(
     "Keyboard Catastrophe",
     "Name your bakery without W, R, and any vowels.",
-    [11, 0]
+    [11, 0],
+    true
   );
-  keyboardAch.pool = "shadow";
-
-  // Ensure every achievement has its display description (ddesc) populated
-  const modAchievements = [
-    "Oddly Specific",
-    "Breaking News!",
-    "Tabloid Addiction+",
-    "Too Much Golden Cookies",
-    "Unpronounceable",
-    "A Really Good Reader",
-    "Doomscroller",
-    "Keyboard Catastrophe"
-  ];
-
-  for (const name of modAchievements) {
-    if (Game.Achievements[name]) {
-      Game.Achievements[name].ddesc = Game.Achievements[name].baseDesc;
-    }
-  }
 
   Game.registerHook("check", () => {
     // Normal achievements
