@@ -25,7 +25,7 @@ function loadExtraScript(url, callback) {
   document.head.appendChild(script);
 }
 
-// Load achievements.js first, then register the mod
+// Load Achievements.js first, then register the mod
 loadExtraScript(baseUrl + "Achievements.js", function () {
   Game.registerMod("news_expansion", {
     init: function () {
@@ -39,7 +39,7 @@ loadExtraScript(baseUrl + "Achievements.js", function () {
         );
       }
       
-      // Call the function from achievements.js!
+      // Call the function from Achievements.js!
       if (window.NewsExpansionModules && window.NewsExpansionModules.initAchievements) {
         window.NewsExpansionModules.initAchievements(this);
       }
