@@ -54,6 +54,24 @@ window.NewsExpansionModules.initAchievements = function (mod) {
   );
   keyboardAch.pool = "shadow";
 
+  // Ensure every achievement has its display description (ddesc) populated
+  const modAchievements = [
+    "Oddly Specific",
+    "Breaking News!",
+    "Tabloid Addiction+",
+    "Too Much Golden Cookies",
+    "Unpronounceable",
+    "A Really Good Reader",
+    "Doomscroller",
+    "Keyboard Catastrophe"
+  ];
+
+  for (const name of modAchievements) {
+    if (Game.Achievements[name]) {
+      Game.Achievements[name].ddesc = Game.Achievements[name].baseDesc;
+    }
+  }
+
   Game.registerHook("check", () => {
     // Normal achievements
     if (Game.cookiesEarned >= 437) {
