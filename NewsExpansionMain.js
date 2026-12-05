@@ -26,7 +26,7 @@ function loadExtraScript(url, callback) {
 }
 
 // Load achievements.js first, then register the mod
-loadExtraScript(baseUrl + "achievements.js", function () {
+loadExtraScript(baseUrl + "Achievements.js", function () {
   Game.registerMod("news_expansion", {
     init: function () {
       if (Game.version > lastCompatibleVersion) {
