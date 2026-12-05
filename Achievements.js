@@ -3,53 +3,55 @@ window.NewsExpansionModules = window.NewsExpansionModules || {};
 window.NewsExpansionModules.initAchievements = function (mod) {
   new Game.Achievement(
     "Oddly Specific",
-    "Bake at least 437 cookies.",
+    "Bake at least <b>437 cookies</b>.",
     [0, 5]
   );
+
   new Game.Achievement(
     "Breaking News!",
-    "Read a headline that is made by the News Expansion Mod.",
+    "See a headline added by the <b>News Expansion Mod</b>.",
     [27, 7]
-  )
+  );
+
   new Game.Achievement(
     "Tabloid Addiction+",
-    "Click on the News Ticker 100 times.",
+    "Click on the News Ticker <b>100 times</b>.",
     [27, 7]
-  )
+  );
 
   let goldenAch = new Game.Achievement(
     "Too Much Golden Cookies",
-    "Click 77,777 golden cookies.",
+    "Click <b>77,777 golden cookies</b>.",
     [27, 6]
   );
   goldenAch.pool = "shadow";
 
   let unpronounceableAch = new Game.Achievement(
     "Unpronounceable",
-    "Reach 7.3e189 (or 7.3 unsexagintillion) cookies.",
+    "Reach <b>7.3e189</b> (or 7.3 unsexagintillion) cookies.",
     [12, 0]
   );
   unpronounceableAch.pool = "shadow";
 
   let readerAch = new Game.Achievement(
     "A Really Good Reader",
-    "Get the 'A really good guide book' item. Usually unobtainable.",
+    "Get the <b>'A really good guide book'</b> item. Usually unobtainable.",
     [22, 12]
   );
   readerAch.pool = "shadow";
 
   let doomAch = new Game.Achievement(
     "Doomscroller",
-    "Click on the News Ticker 200 times.",
+    "Click on the News Ticker <b>200 times</b>.",
     [27, 7]
-  )
+  );
   doomAch.pool = "shadow";
 
   let keyboardAch = new Game.Achievement(
     "Keyboard Catastrophe",
-    "Name your bakery name without W, R, and any vowels.",
+    "Name your bakery without W, R, and any vowels.",
     [11, 0]
-  )
+  );
   keyboardAch.pool = "shadow";
 
   Game.registerHook("check", () => {
@@ -57,10 +59,10 @@ window.NewsExpansionModules.initAchievements = function (mod) {
     if (Game.cookiesEarned >= 437) {
       Game.Win("Oddly Specific");
     }
-    if (Game.Ticker.includes(437)) {
+    if (Game.Ticker && Game.Ticker.includes("437")) {
       Game.Win("Breaking News!");
     }
-    if (Game.TickerClicks >= 100) {
+    if (Game.tickerClicks >= 100) {
       Game.Win("Tabloid Addiction+");
     }
 
@@ -98,15 +100,15 @@ window.NewsExpansionModules.initAchievements = function (mod) {
       Game.Win("Unpronounceable");
     }
 
-    if (Game.TickerClicks >= 200) {
+    if (Game.tickerClicks >= 200) {
       if (!Game.HasAchiev("Doomscroller")) {
         Game.Notify(
           "NewsTube",
-          "You're really making this like YouTube huh, at least you dont need another app/tab to waste RAM space on. (if you're a pc player)",
+          "You're really making this like YouTube huh, at least you don't need another app/tab to waste RAM space on. (if you're a pc player)",
           [27, 7]
         );
       }
-      Game.Win("Doomscoller");
+      Game.Win("Doomscroller");
     }
 
     // Keyboard Catastrophe: only letters allowed are consonants except W and R
