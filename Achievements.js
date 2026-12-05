@@ -5,10 +5,10 @@ window.NewsExpansionModules.initAchievements = function (mod) {
 
   function addAch(name, desc, icon, isShadow = false) {
     const ach = new Game.Achievement(name, desc, icon);
+    ach.ddesc = ach.baseDesc;
     if (isShadow) {
       ach.pool = "shadow";
     }
-    createdAchievements.push(ach);
     return ach;
   }
 
