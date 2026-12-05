@@ -12,7 +12,7 @@ var baseUrl = scriptSrc
 var NewsTicker = {
   baseUrl: baseUrl,
   branch: "Main-",
-  version: "1.0.0",
+  version: "2.0.0",
 };
 
 Game.registerMod("news_expansion", {
@@ -76,12 +76,14 @@ Game.registerHook("ticker", function () {
 
       const accidentLines = Array.from({ length: 10 }, () => [
         `News: Cookie-related accidents increase by ${rand(300)}%.`,
-        `News: Accidents caused due to cookies being popular by ${rand(100)}% more.`
+        `News: Accidents caused due to cookies being popular by ${rand(100)}% more.`,
+        `News: Accidents caused due to gramdmas eating ${rand(100)} thousand cookies in 1 hour.`
       ]).flat();
 
       const celebrityLines = Array.from({ length: 10 }, () => [
         `News: Celebrity eats ${rand(437)} cookies. Shares recipe.`,
-        `News: Celebrity admitted he never ate a cookie in his life. ${rand(100)} million viewers shocked.`
+        `News: Celebrity admitted he never ate a cookie in his life. ${rand(100)} million viewers shocked.`,
+        `News: Celebrity wants cookies. Spent ${rand(100)} thousand dollars for ${rand(10)} cookies.`
       ]).flat();
 
       // 1. Start with your base headlines
@@ -119,12 +121,13 @@ Game.registerHook("ticker", function () {
         "News: Local person says they hate cookies. Public reaction unfavorable.",
         "News: Witness's keyboard suffers catastrophic failure. W, R, and most vowels missing.",
         `News: ${baker} describes news ticker as YouTube. Researchers agree. YouTube disagrees.`,
+        "News: Local baker reaches 7.3 unsectrigquinquagunsexillion cookies. Scientists refuse to pronounce the number."
       ];
 
       // 2. Conditional: Building milestones
       if (Game.Objects["Cursor"].amount >= 1) {
         list.push("The first click to your cookie. The baking begins.");
-        list.push(`News: Cursor is tired from making cookies ${Game.cookieClicked} times.`);
+        list.push(`News: Cursor is tired from making cookies ${Game.cookieClicks} times.`);
         list.push(`News: Cursor retired at just ${rand(100)} clicks old.`)
       }
       if (Game.Objects["Grandma"].amount >= 1) {
@@ -148,7 +151,7 @@ Game.registerHook("ticker", function () {
       if (Game.cookiesEarned >= 1000000) {
         list.push(`News: Economists confirm ${baker}'s bakery now outproduces several small nations.`);
         list.push(`${rand(100)} stock investors want to invest in ${baker}'s bakery.`);
-        list.push(`${baker}'s bakery is now a multi-million dollar bakery.`);
+        list.push(`News: ${baker}'s bakery officially becomes a multi-million cookie enterprise.`);
         list.push(`News: Interviewing ${baker} coming soon, asking them what were his inspiration to bake cookies.`)
       }
       if (Game.cookiesEarned >= 1000000000) {
@@ -156,13 +159,15 @@ Game.registerHook("ticker", function () {
         list.push(`${rand(100)} stock investors really want to invest in ${baker}'s bakery.`);
         list.push("Keep on going? Well it's too late to go back now.");
         list.push("It would be a waste of time if you wiped your save right now.");
-        list.push("Reaching 100 trillion has a surprise for you :D");
-        list.push(`News: Dont miss tonight's interview of ${baker}, asking them what were his inspiration to bake cookies.`)
+        list.push("It's probably too late to quit now.");
+        list.push("You've gotten this far. Why stop?");
+        list.push(`News: Upcoming interview with ${baker}: "What inspired you to bake cookies?"`)
       }
       if (Game.cookiesEarned >= 1000000000000) {
         list.push(`News: Scientists now confirm ${baker}'s bakery exceeds every single multi-billion dollar company.`);
         list.push(`News: ${baker}'s bakery has enough cookies to fill ${rand(10)} olympic swimming pools.`);
         list.push(`News: Dont miss tonight's interview of ${baker}, asking them how did they make ${Game.cookiesEarned} cookies.`);
+        list.push(`News: ${baker}'s bakery has enough cookies to stack to the moon ${rand(50)} times.`)
       }
 
       // 4. Conditional: Grandmapocalypse
@@ -178,19 +183,25 @@ Game.registerHook("ticker", function () {
         list.push("News: Ghosts remained unattractive due to cookies being the main treat in Halloween.");
         list.push("News: Cookies have overshadowed candies due to cookie popularity.");
       }
-      if (Game.season === "christmas") {
+      if (Game.season === "christmas" && Game.cookiesEarned >= 1000000000) {
         list.push(`News: Santa files restraining order after ${baker} leaves ${rand(40)} billion cookies by the chimney.`);
+        list.push(`News: Santa expects ${rand(5)} cookies, actually ${rand(10)} billion cookies.`);
+        list.push(`News: Local person left ${rand(10)} candies instead of cookies. Santa not happy.`);
+      }
+      if (Game.season === "christmas") {
         list.push(`News: The elves file restraining order after Santa forced them to make ${rand(10)} thousand gifts.`);
+        list.push(`News: ${rand(100)} reindeers appears out of thin air. Nobody knows why.`);
+        list.push(`News: Santa wants more reindeers. About ${rand(100)} more.`)
       }
 
       return list;
     });
 
-    console.log(
-      "[Load] Initial Load of News Ticker Expansion v" +
-        NewsTicker.branch +
-        NewsTicker.version +
-        " (Usually you'll see this once.)"
-    );
+  console.log(
+      "[Load] Initial Load of News Ticker Expansion " +
+      NewsTicker.branch + " v" +
+      NewsTicker.version +
+      " (Usually you'll see this once.)"
+  );
   },
 });
